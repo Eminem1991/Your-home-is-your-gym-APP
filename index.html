@@ -1,0 +1,895 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0"
+    />
+    <title>HomeFit — Персональный Нутрициолог и Тренер</title>
+    <link
+      rel="stylesheet"
+      href="style.css"
+    />
+    <script
+      type="text/javascript"
+      src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"
+    ></script>
+  </head>
+  <body>
+    <header>
+      <div class="logo">Home<span>Fit</span></div>
+      <div class="nav-controls">
+        <button
+          id="theme-toggle"
+          class="theme-btn"
+          title="Сменить тему"
+        >
+          ☀️
+        </button>
+        <select id="lang-select">
+          <option value="az">Azərbaycan</option>
+          <option
+            value="ru"
+            selected
+          >
+            Русский
+          </option>
+          <option value="en">English</option>
+        </select>
+
+        <button
+          id="open-auth-btn"
+          data-i18n="btn-login"
+        >
+          Войти
+        </button>
+
+        <div
+          id="user-profile-wrap"
+          style="display: none; align-items: center; gap: 15px"
+        >
+          <span
+            id="user-welcome-text"
+            style="font-weight: 700; color: var(--accent-green)"
+          ></span>
+          <button
+            id="auth-logout-btn"
+            style="
+              padding: 5px 12px;
+              font-size: 12px;
+              background: transparent;
+              border-color: var(--text-muted);
+              color: var(--text-muted);
+            "
+          >
+            Выйти
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <div class="container">
+      <section class="hero">
+        <div class="badges">
+          <span
+            class="badge"
+            data-i18n="hero-badge-1"
+            >3 в 1</span
+          >
+          <span
+            class="badge"
+            data-i18n="hero-badge-2"
+            >Рацион + Тренинг + Наставник</span
+          >
+        </div>
+        <h1 data-i18n="hero-title">
+          Ваш персональный <br /><span>нутрициолог и тренер</span>
+        </h1>
+        <p data-i18n="hero-desc">
+          Пройдите тест, чтобы получить план питания, домашние тренировки и чат
+          с наставником.
+        </p>
+      </section>
+
+      <section class="calc-box">
+        <h2
+          style="margin-top: 0; margin-bottom: 25px"
+          data-i18n="calc-h"
+        >
+          Интерактивный <span>калькулятор</span>
+        </h2>
+        <div class="calc-grid">
+          <div class="form-group">
+            <label data-i18n="lbl-g">Пол:</label>
+            <select id="gender">
+              <option
+                value="male"
+                data-i18n="g-male"
+              >
+                Мужской
+              </option>
+              <option
+                value="female"
+                data-i18n="g-fem"
+              >
+                Женский
+              </option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label data-i18n="lbl-w">Ваш вес (кг):</label>
+            <input
+              type="number"
+              id="weight"
+              placeholder="75"
+            />
+          </div>
+          <div class="form-group">
+            <label data-i18n="lbl-h">Ваш рост (см):</label>
+            <input
+              type="number"
+              id="height"
+              placeholder="175"
+            />
+          </div>
+          <div class="form-group">
+            <label data-i18n="lbl-a">Возраст:</label>
+            <input
+              type="number"
+              id="age"
+              placeholder="25"
+            />
+          </div>
+        </div>
+        <button
+          id="calc-action-btn"
+          style="
+            background: var(--accent-green);
+            color: #000;
+            border: none;
+            width: 100%;
+            padding: 14px;
+            font-size: 16px;
+          "
+          data-i18n="calc-btn"
+        >
+          Рассчитать
+        </button>
+        <div
+          id="result"
+          data-i18n="calc-res-init"
+        >
+          Заполни поля выше и нажми кнопку, чтобы программа адаптировала план!
+        </div>
+      </section>
+
+      <section id="paywall-gate">
+        <div id="paywall-step-offer">
+          <h2
+            style="text-align: center"
+            data-i18n="plan-main-title"
+          >
+            Начните соблюдать эффективную и здоровую диету!
+          </h2>
+          <p
+            style="text-align: center; color: var(--text-muted)"
+            data-i18n="plan-sub-title"
+          >
+            Выберите план и получите ПРЕМИУМ доступ к приложению
+          </p>
+
+          <div class="pricing-grid">
+            <div
+              class="pricing-card"
+              data-price="25"
+            >
+              <h3 data-i18n="plan-1m">1 Месяц</h3>
+              <p
+                style="
+                  font-size: 28px;
+                  font-weight: 800;
+                  color: var(--accent-green);
+                  margin: 15px 0;
+                "
+              >
+                25 AZN
+              </p>
+              <p
+                style="font-size: 13px; color: var(--text-muted)"
+                data-i18n="plan-1m-day"
+              >
+                Стоит всего 0.8 AZN в день
+              </p>
+            </div>
+            <div
+              class="pricing-card active"
+              data-price="60"
+            >
+              <h3 data-i18n="plan-3m">3 Месяца</h3>
+              <p
+                style="
+                  font-size: 28px;
+                  font-weight: 800;
+                  color: var(--accent-green);
+                  margin: 15px 0;
+                "
+              >
+                60 AZN
+              </p>
+              <p
+                style="font-size: 13px; color: var(--text-muted)"
+                data-i18n="plan-3m-day"
+              >
+                Стоит всего 2 AZN в день
+              </p>
+            </div>
+            <div
+              class="pricing-card"
+              data-price="150"
+            >
+              <h3 data-i18n="plan-12m">12 Месяцев</h3>
+              <p
+                style="
+                  font-size: 28px;
+                  font-weight: 800;
+                  color: var(--accent-green);
+                  margin: 15px 0;
+                "
+              >
+                150 AZN
+              </p>
+              <p
+                style="font-size: 13px; color: var(--text-muted)"
+                data-i18n="plan-12m-day"
+              >
+                Стоит всего 5 AZN в день
+              </p>
+            </div>
+          </div>
+          <p
+            style="text-align: center; font-size: 14px"
+            data-i18n="plan-access"
+          >
+            Вы получаете полный доступ к приложению
+          </p>
+          <button
+            id="unlock-btn"
+            style="
+              background: var(--accent-green);
+              color: #000;
+              font-size: 16px;
+              width: 100%;
+              padding: 15px;
+              border: none;
+              margin-top: 10px;
+            "
+            data-i18n="plan-btn"
+          >
+            Выбираю
+          </button>
+        </div>
+
+        <div
+          id="quiz-flow"
+          class="quiz-box"
+          style="display: none"
+        >
+          <div class="quiz-progress-bar"><div id="quiz-progress"></div></div>
+          <div id="dynamic-quiz-container"></div>
+        </div>
+
+        <div
+          id="quiz-loading-screen"
+          style="display: none; text-align: center; padding: 60px 0"
+        >
+          <div
+            style="
+              border: 4px solid rgba(255, 255, 255, 0.1);
+              border-left-color: var(--accent-green);
+              border-radius: 50%;
+              width: 50px;
+              height: 50px;
+              animation: spin 1s linear infinite;
+              margin: 20px auto;
+            "
+          ></div>
+          <p data-i18n="pay-ready">План готов!</p>
+        </div>
+
+        <div
+          id="paywall-order-summary"
+          class="quiz-box"
+          style="max-width: 500px; display: none"
+        >
+          <div
+            id="quiz-timer-banner"
+            class="timer-banner-box"
+          >
+            <span data-i18n="timer-text"
+              >⚠️ Спешите! Персональная скидка аннулируется через:</span
+            >
+            <div id="countdown-clock">03:00:00</div>
+          </div>
+
+          <h3
+            style="
+              text-align: center;
+              color: var(--accent-green);
+              margin-top: 15px;
+            "
+            data-i18n="pay-ready"
+          >
+            План готов!
+          </h3>
+          <div
+            style="
+              margin: 20px 0;
+              background: rgba(255, 255, 255, 0.02);
+              padding: 20px;
+              border-radius: 12px;
+              display: flex;
+              flex-direction: column;
+              gap: 12px;
+            "
+          >
+            <div>
+              <span data-i18n="sum-sel-plan">Выбранный план подписки:</span>
+              <strong
+                id="summary-plan-name"
+                style="color: var(--accent-green)"
+                >-</strong
+              >
+            </div>
+            <div>
+              <span data-i18n="sum-date">Дата заказа:</span>
+              <span id="summary-date">-</span>
+            </div>
+            <div>
+              <span data-i18n="sum-valid"
+                >Срок действия подписки заканчивается:</span
+              >
+              <span id="summary-expiry">-</span>
+            </div>
+
+            <div
+              class="promo-container"
+              style="margin-top: 10px"
+            >
+              <div style="display: flex; gap: 10px">
+                <input
+                  type="text"
+                  id="promo-input"
+                  placeholder="Промокод"
+                  style="flex-grow: 1"
+                />
+                <button
+                  id="promo-apply-btn"
+                  style="background: var(--card-border); padding: 10px 15px"
+                >
+                  Применить
+                </button>
+              </div>
+              <div
+                id="promo-message"
+                style="font-size: 13px; margin-top: 5px; font-weight: bold"
+              ></div>
+            </div>
+
+            <hr style="border-color: var(--card-border); margin-top: 10px" />
+            <div style="font-size: 18px">
+              <span data-i18n="sum-amount">Сумма к оплате:</span>
+              <strong
+                id="summary-price"
+                style="color: var(--accent-green); float: right"
+                >-</strong
+              >
+            </div>
+          </div>
+          <p data-i18n="sum-method">Выберите способ оплаты:</p>
+          <button
+            id="proceed-to-card-btn"
+            style="
+              width: 100%;
+              background: var(--accent-green);
+              color: #000;
+              padding: 14px;
+              border: none;
+              font-size: 16px;
+            "
+          >
+            <span data-i18n="sum-card-pay">Оплата картой</span>
+            <span
+              id="summary-footer-price"
+              style="font-weight: 800"
+            ></span>
+            <span data-i18n="sum-next">Далее ❯</span>
+          </button>
+        </div>
+
+        <div
+          id="paywall-step-payment"
+          class="quiz-box"
+          style="max-width: 450px; display: none"
+        >
+          <h3
+            style="text-align: center; margin-bottom: 25px"
+            data-i18n="pay-title"
+          >
+            Оплата
+          </h3>
+          <div class="card-wrapper">
+            <div
+              id="visual-card"
+              class="card-inner"
+            >
+              <div class="card-side card-front">
+                <div
+                  style="font-weight: bold; font-style: italic; font-size: 18px"
+                >
+                  HomeFit Premium
+                </div>
+                <div
+                  id="vis-card-num"
+                  style="
+                    font-size: 20px;
+                    letter-spacing: 2px;
+                    text-align: center;
+                    margin: 15px 0;
+                  "
+                >
+                  0000 0000 0000 0000
+                </div>
+                <div
+                  style="
+                    display: flex;
+                    justify-content: space-between;
+                    font-size: 12px;
+                  "
+                >
+                  <div>CARDHOLDER</div>
+                  <div>
+                    <span data-i18n="card-exp">Срок действия:</span>
+                    <span id="vis-card-exp">MM/YY</span>
+                  </div>
+                </div>
+              </div>
+              <div class="card-side card-back">
+                <div class="card-magnetic-strip"></div>
+                <div
+                  style="
+                    display: flex;
+                    justify-content: flex-end;
+                    align-items: center;
+                    background: #fff;
+                    padding: 6px;
+                    color: #000;
+                    border-radius: 4px;
+                    margin-top: 20px;
+                  "
+                >
+                  <span style="font-size: 10px; color: #777; margin-right: 10px"
+                    >CVV2</span
+                  >
+                  <strong id="vis-card-cvv">***</strong>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div
+            id="auth-pay-error"
+            class="auth-error-box"
+            style="display: none; margin-bottom: 15px"
+          ></div>
+
+          <form
+            id="payment-form"
+            style="display: flex; flex-direction: column; gap: 15px"
+          >
+            <div class="form-group">
+              <label data-i18n="card-num">Номер карты:</label>
+              <input
+                type="text"
+                id="card-number"
+                placeholder="4111 1111 1111 1111"
+                maxlength="19"
+                required
+              />
+            </div>
+            <div
+              style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px"
+            >
+              <div class="form-group">
+                <label data-i18n="card-exp">Срок действия:</label>
+                <input
+                  type="text"
+                  id="card-expiry"
+                  placeholder="MM/YY"
+                  maxlength="5"
+                  required
+                />
+              </div>
+              <div class="form-group">
+                <label>CVV:</label>
+                <input
+                  type="password"
+                  id="card-cvv"
+                  placeholder="***"
+                  maxlength="3"
+                  required
+                />
+              </div>
+            </div>
+            <button
+              type="submit"
+              id="submit-pay-btn"
+              style="
+                background: var(--accent-green);
+                color: #000;
+                border: none;
+                padding: 15px;
+                font-size: 16px;
+                margin-top: 10px;
+              "
+            >
+              <span data-i18n="pay-btn-prefix">Оплатить</span> ...
+              <span data-i18n="pay-btn-suffix">и открыть кабинет</span>
+            </button>
+          </form>
+        </div>
+
+        <div
+          id="paywall-step-sms"
+          class="quiz-box"
+          style="max-width: 400px; display: none; text-align: center"
+        >
+          <h3 style="margin-bottom: 15px; color: var(--accent-blue)">
+            🔐 Secure Payment
+          </h3>
+          <p
+            style="
+              font-size: 14px;
+              color: var(--text-muted);
+              margin-bottom: 20px;
+            "
+            data-i18n="sms-verification-text"
+          >
+            На ваш номер телефона отправлен одноразовый секретный код
+            подтверждения. Введите его для верификации транзакции.
+          </p>
+          <div
+            id="auth-sms-error"
+            class="auth-error-box"
+            style="display: none; margin-bottom: 15px"
+          ></div>
+          <div
+            class="form-group"
+            style="margin-bottom: 20px"
+          >
+            <input
+              type="text"
+              id="sms-code-input"
+              placeholder="Тестовый код: 1234"
+              maxlength="4"
+              style="
+                font-size: 24px;
+                text-align: center;
+                letter-spacing: 5px;
+                font-weight: bold;
+              "
+            />
+          </div>
+          <button
+            id="sms-confirm-btn"
+            style="
+              width: 100%;
+              background: var(--accent-green);
+              color: #000;
+              padding: 12px;
+              font-size: 16px;
+            "
+          >
+            Подтвердить платеж
+          </button>
+        </div>
+      </section>
+
+      <section id="protected-workouts-content">
+        <div
+          style="
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+          "
+        >
+          <div
+            class="eco-tabs"
+            style="margin-bottom: 0; border: none"
+          >
+            <button
+              class="eco-tab-btn active"
+              data-target="panel-workouts"
+              data-i18n="nav-program"
+            >
+              Программа
+            </button>
+            <button
+              class="eco-tab-btn"
+              data-target="panel-diet"
+              data-i18n="tab-diet"
+            >
+              🍏 Моя Диета
+            </button>
+            <button
+              class="eco-tab-btn"
+              data-target="panel-chat"
+              data-i18n="tab-chat"
+            >
+              💬 Чат с наставником
+            </button>
+          </div>
+          <button
+            id="test-day-btn"
+            class="test-day-btn"
+            data-i18n="testDayBtn"
+          >
+            ⏳ Тест: +1 день
+          </button>
+        </div>
+        <div
+          id="panel-workouts"
+          class="eco-panel active"
+        ></div>
+        <div
+          id="panel-diet"
+          class="eco-panel"
+        ></div>
+        <div
+          id="panel-chat"
+          class="eco-panel"
+        ></div>
+      </section>
+    </div>
+
+    <div
+      id="auth-modal"
+      class="modal"
+    >
+      <div class="modal-content">
+        <span
+          id="close-auth-btn"
+          class="close-btn"
+          >&times;</span
+        >
+
+        <div id="auth-login-form">
+          <h3
+            style="margin-top: 0"
+            data-i18n="auth-title"
+          >
+            Вход в <span>HomeFit</span>
+          </h3>
+          <div
+            id="auth-login-error"
+            class="auth-error-box"
+            style="display: none; margin-bottom: 10px"
+          ></div>
+          <div
+            style="
+              display: flex;
+              flex-direction: column;
+              gap: 15px;
+              margin: 20px 0;
+            "
+          >
+            <div class="form-group">
+              <label>Email:</label
+              ><input
+                type="email"
+                id="login-email"
+                placeholder="email@example.com"
+              />
+            </div>
+            <div class="form-group">
+              <label data-i18n="auth-pass">Пароль:</label>
+              <div class="password-input-wrapper">
+                <input
+                  type="password"
+                  id="login-pass"
+                  placeholder="••••••••"
+                />
+                <span
+                  class="password-toggle-eye"
+                  id="toggle-login-pass"
+                  >👁️</span
+                >
+              </div>
+            </div>
+          </div>
+          <button
+            id="auth-login-submit"
+            style="
+              width: 100%;
+              background: var(--accent-green);
+              color: #000;
+              border: none;
+              padding: 12px;
+            "
+            data-i18n="btn-login"
+          >
+            Войти
+          </button>
+          <p
+            style="
+              font-size: 13px;
+              text-align: center;
+              margin-top: 20px;
+              color: var(--text-muted);
+            "
+          >
+            <span data-i18n="auth-no-acc">Впервые у нас?</span>
+            <a
+              href="#"
+              id="to-register-btn"
+              style="color: var(--accent-green); text-decoration: none"
+              data-i18n="auth-create"
+              >Создать аккаунт</a
+            >
+          </p>
+        </div>
+
+        <div
+          id="auth-register-form"
+          style="display: none"
+        >
+          <h3
+            style="margin-top: 0"
+            data-i18n="auth-reg-title"
+          >
+            Регистрация
+          </h3>
+          <div
+            id="auth-reg-error"
+            class="auth-error-box"
+            style="display: none; margin-bottom: 10px"
+          ></div>
+          <div
+            style="
+              display: flex;
+              flex-direction: column;
+              gap: 15px;
+              margin: 20px 0;
+            "
+          >
+            <div class="form-group">
+              <label data-i18n="auth-your-name">Ваше имя:</label
+              ><input
+                type="text"
+                id="reg-name"
+                placeholder="Emin Aliyev"
+              />
+            </div>
+            <div class="form-group">
+              <label>Email:</label
+              ><input
+                type="email"
+                id="reg-email"
+                placeholder="email@example.com"
+              />
+            </div>
+            <div class="form-group">
+              <label data-i18n="auth-pass">Пароль:</label>
+              <div class="password-input-wrapper">
+                <input
+                  type="password"
+                  id="reg-pass"
+                  placeholder="••••••••"
+                />
+                <span
+                  class="password-toggle-eye"
+                  id="toggle-reg-pass"
+                  >👁️</span
+                >
+              </div>
+            </div>
+          </div>
+          <button
+            id="auth-register-submit"
+            style="
+              width: 100%;
+              background: var(--accent-green);
+              color: #000;
+              border: none;
+              padding: 12px;
+            "
+            data-i18n="auth-reg-btn"
+          >
+            Зарегистрироваться
+          </button>
+          <p
+            style="
+              font-size: 13px;
+              text-align: center;
+              margin-top: 20px;
+              color: var(--text-muted);
+            "
+          >
+            <span data-i18n="auth-has-acc">Уже есть аккаунт?</span>
+            <a
+              href="#"
+              id="to-login-btn"
+              style="color: var(--accent-green); text-decoration: none"
+              data-i18n="btn-login"
+              >Войти</a
+            >
+          </p>
+        </div>
+
+        <div
+          id="auth-verify-block"
+          style="display: none; text-align: center"
+        >
+          <h3
+            style="color: var(--accent-orange)"
+            data-i18n="verify-title"
+          >
+            ✉️ Подтвердите Ваш Email
+          </h3>
+          <p
+            style="
+              font-size: 14px;
+              color: var(--text-muted);
+              line-height: 1.5;
+              margin: 15px 0;
+            "
+          >
+            На вашу почту отправлено письмо с кодом безопасности. Введите
+            полученный 4-значный код ниже для завершения регистрации.
+          </p>
+          <div
+            id="auth-email-code-error"
+            class="auth-error-box"
+            style="display: none; margin-bottom: 15px"
+          ></div>
+          <div
+            class="form-group"
+            style="margin-bottom: 20px"
+          >
+            <input
+              type="text"
+              id="email-verify-code-input"
+              placeholder="0000"
+              maxlength="4"
+              style="
+                font-size: 26px;
+                text-align: center;
+                font-weight: bold;
+                letter-spacing: 6px;
+              "
+            />
+          </div>
+          <button
+            id="submit-email-code-btn"
+            style="
+              background: var(--accent-green);
+              color: #000;
+              border: none;
+              width: 100%;
+              padding: 12px;
+              font-weight: bold;
+            "
+          >
+            Активировать аккаунт
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <script
+      type="module"
+      src="./app.js"
+    ></script>
+  </body>
+</html>
